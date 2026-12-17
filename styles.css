@@ -299,6 +299,18 @@ dialog.gallery {max-width:min(1060px,95vw)}
 /* 培训手册插图 */
 .manual-link {display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#1255c8}
 .manual-link:hover {text-decoration:underline;text-underline-offset:4px}
+.guide-set {margin-bottom:28px}
+.guide-set p {font-size:15px;margin:6px 0 12px}
+.guide-links {display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.guide-links a {display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 14px;background:var(--ice);border-radius:10px;font-weight:600;color:#1255c8}
+.guide-links a::after {content:"›";font:22px Arial}
+.guide-links a:hover {background:#e2efff}
+.guide summary {justify-content:flex-start;gap:14px;padding:12px 0}
+.guide summary img {width:66px;height:54px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line)}
+.guide summary small {margin-left:auto;white-space:nowrap;font-weight:500;color:var(--muted)}
+.guide .manual-link {font-size:14px}
+.guide .lesson-images {margin-top:4px}
+#daily .lesson-images img {aspect-ratio:16/9}
 .lesson-images {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:17px 0 10px}
 .lesson-images a {text-align:center;font-size:14px;line-height:1.5;font-weight:550;cursor:zoom-in;border-radius:12px}
 .lesson-images img {display:block;box-sizing:border-box;width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px;background:white;border:1px solid var(--line);margin-bottom:8px;transition:box-shadow .2s}
@@ -308,21 +320,33 @@ dialog.gallery {max-width:min(1060px,95vw)}
 #lesson-viewer[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:min(96dvh,1100px)}
 #lesson-viewer h2 {font-size:19px;align-items:center;min-height:62px;padding:10px 60px 10px 20px}
 #lesson-viewer form {top:8px;right:10px}
-.plate-frame {background:var(--ice);overflow:auto;overscroll-behavior:contain}
-.plate-frame img {display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
-.plate-frame.magnified img {width:max(1100px,160%);max-width:none;height:auto;cursor:zoom-out}
+.plate-frame {background:var(--ice);overflow:auto;overscroll-behavior:contain;display:flex}
+.plate-frame img {display:block;flex:none;margin:auto;max-width:100%;max-height:100%;cursor:zoom-in}
+.plate-frame.magnified img {width:max(1380px,160%);max-width:none;max-height:none;cursor:zoom-out}
 .plate-controls {display:flex;align-items:center;justify-content:center;gap:14px;padding:8px}
 .plate-controls button {min-height:44px;padding-inline:15px;border-radius:22px;color:#1255c8;font-weight:600;background:var(--ice);font-size:15px}
 .plate-controls button:hover {background:#e2efff}
+.plate-controls a {display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--blue);color:white;font-size:15px;font-weight:600}
+.plate-controls a:hover {background:#064aca}
 .plate-controls output {min-width:3em;text-align:center;font-size:14px;color:var(--muted)}
 @media (max-width:600px) {
+  .guide summary {gap:8px;font-size:15px}
+  .guide summary img {width:44px;height:44px}
+  .guide-links a {font-size:14px;padding:8px}
+  .guide .lesson-images {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 9px}
   .lesson-images {gap:7px;margin-top:14px}
   .lesson-images img {border-radius:7px}
   .lesson-images a {font-size:13px;text-wrap:balance}
-  #lesson-viewer[open] {height:min(94dvh,calc(110vw + 122px));max-width:97vw;border-radius:14px}
-  #lesson-viewer:has(.magnified) {height:94dvh}
-  .plate-controls {gap:5px}
-  .plate-controls button {font-size:14px;padding-inline:10px}
+  #lesson-viewer[open] {height:94dvh;max-width:97vw;border-radius:14px}
+  #lesson-viewer h2 {font-size:17px;padding-left:14px}
+  .plate-controls {gap:5px;flex-wrap:wrap}
+  .plate-controls button,.plate-controls a {font-size:14px;padding-inline:9px}
+  .plate-controls a svg {display:none}
+}
+@media (max-width:390px) {
+  .plate-controls {padding-inline:4px;gap:3px}
+  .plate-controls button,.plate-controls a {padding-inline:6px;font-size:13px}
+  .plate-controls output {font-size:12px}
 }
 
 /* 客户案例 */

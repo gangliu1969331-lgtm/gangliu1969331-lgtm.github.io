@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多溶剂干洗机维护保养记录</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #162b28;
+  --muted: #52635e;
+  --line: #dee7e1;
+  --paper: #fff;
+  --background: #eff3ef;
+  --green: #176546;
+  --pale: #e6f3e9;
+  --dark: #102f29;
+  --mint: #b8eb94;
+  font: 16px/1.55 "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--background); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid #207956;
+  outline-offset: 3px;
+}
+[hidden] { display: none !important; }
+.shell { width: min(1100px, calc(100% - 48px)); margin: 0 auto; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 74px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: .94rem; font-weight: 700; }
+.brand-mark { width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center; background: var(--dark); color: var(--mint); }
+.actions { display: flex; align-items: center; gap: 8px; }
+.button {
+  min-height: 44px; padding: 8px 14px; border: 1px solid #ccd9d0; border-radius: 10px;
+  background: var(--paper); font-size: .87rem; font-weight: 650; white-space: nowrap;
+}
+.button:hover { background: var(--pale); }
+.hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 30px;
+  min-height: 222px; padding: 32px 42px; border-radius: 20px; color: white;
+  background: radial-gradient(ellipse at 96% 0%, #215340, #102f29 59%);
+}
+.machine { color: #c4edb7; font-weight: 700; margin: 0 0 9px; font-size: .92rem; letter-spacing: .05em; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 9px; font-size: clamp(1.76rem, 4.5vw, 2.85rem); letter-spacing: -.055em; line-height: 1.22; }
+.hero-note { color: #d1ded8; margin: 0; font-size: .93rem; }
+.meter { display: flex; align-items: center; gap: 15px; white-space: nowrap; }
+.ring {
+  display: grid; place-items: center; flex: none; width: 86px; height: 86px; border-radius: 50%;
+  background: conic-gradient(var(--mint) var(--progress, 0%), #42635a 0);
+}
+.ring span {
+  width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%; background: #164036;
+  font-size: 1.25rem; font-weight: 750; font-variant-numeric: tabular-nums;
+}
+.meter-label { color: #d3e5dc; font-size: .82rem; }
+.record {
+  display: grid; grid-template-columns: minmax(140px, .7fr) minmax(145px, .8fr) minmax(240px, 1.5fr);
+  align-items: end; gap: 16px; margin: 20px 0; padding: 18px 21px; border: 1px solid var(--line);
+  border-radius: 15px; background: var(--paper);
+}
+.field { display: grid; gap: 5px; min-width: 0; font-size: .82rem; font-weight: 700; }
+.field input, .field textarea {
+  width: 100%; min-width: 0; min-height: 43px; padding: 8px 10px; border: 1px solid #cfdcd3;
+  border-radius: 8px; font-size: .93rem; font-weight: 400; background: #fafcf9;
+}
+.field textarea { display: block; height: 43px; resize: vertical; }
+.workspace { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: start; gap: 20px; }
+.periods { display: grid; gap: 5px; padding: 9px; border-radius: 15px; background: var(--paper); border: 1px solid var(--line); }
+.period {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: left;
+  min-height: 49px; padding: 8px 11px; border: 1px solid transparent; border-radius: 8px;
+  background: transparent; font-size: .91rem; font-weight: 700; white-space: nowrap;
+}
+.period:hover { background: #f1f6f2; }
+.period[aria-pressed="true"] { background: var(--pale); color: #124d36; border-color: #cce2d1; }
+.period span { font-size: .79rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.board { padding: 19px 22px 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 15px; }
+.board-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+.board-heading h2 { font-size: 1.27rem; margin-bottom: 0; }
+.board-heading p { font-size: .84rem; color: var(--muted); margin-bottom: 0; white-space: nowrap; }
+.tasks { margin: 0; padding: 0; list-style: none; }
+.task { padding: 10px 0; border-top: 1px solid var(--line); }
+.task-main { display: flex; align-items: flex-start; gap: 11px; min-height: 38px; padding: 6px 3px; cursor: pointer; font-size: .97rem; }
+.task-main input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--green); cursor: pointer; }
+.task-main:has(input:checked) span { color: #176044; }
+.task details { color: var(--muted); font-size: .85rem; margin: 0 3px 4px 34px; }
+.task summary { color: #175d43; cursor: pointer; width: fit-content; min-height: 29px; }
+.task details p { padding: 9px 12px; margin: 2px 0 3px; border-left: 3px solid #a9cdb2; background: #f5f8f4; border-radius: 0 8px 8px 0; }
+.history { margin: 0 0 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 15px; }
+.history > summary { cursor: pointer; padding: 12px 21px; font-weight: 700; color: #175d43; }
+.history > summary::marker { color: var(--green); }
+.history-count { margin-left: 8px; font-size: .8rem; color: var(--muted); font-weight: 500; }
+.history-panel { border-top: 1px solid var(--line); padding: 12px 21px 16px; }
+.history-filter { display: flex; align-items: center; gap: 8px; font-size: .84rem; }
+.history-filter select { min-height: 44px; padding: 6px 10px; border: 1px solid #cfdcd3; border-radius: 8px; background: #fafcf9; }
+.history-list { list-style: none; max-height: 19rem; overflow-y: auto; margin: 8px 0 0; padding: 3px; }
+.history-list li + li { margin-top: 3px; }
+.history-entry {
+  display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 2fr) auto;
+  gap: 4px 12px; align-items: center; width: 100%; min-height: 44px; padding: 8px 10px;
+  border: 1px solid transparent; border-radius: 8px; background: #f6f9f6; text-align: left; font-size: .86rem;
+}
+.history-entry:hover, .history-entry[aria-current="date"] { background: var(--pale); border-color: #cce2d1; }
+.history-entry time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.history-entry span { color: var(--muted); overflow-wrap: anywhere; }
+.history-empty { margin: 9px 0 0; font-size: .86rem; color: var(--muted); }
+.footer { color: var(--muted); font-size: .8rem; display: flex; flex-wrap: wrap; gap: 4px 15px; padding: 16px 1px 25px; }
+.footer p { margin: 0; }
+.status { color: var(--muted); font-size: .79rem; margin-right: 2px; }
+.status[data-error="true"] { color: #9c3424; }
+.print-record { display: none; }
+@media (max-width: 730px) {
+  .shell { width: calc(100% - 24px); }
+  .topbar { min-height: 60px; }
+  .topbar .status { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .hero { min-height: 156px; padding: 20px; gap: 12px; }
+  .hero-note { font-size: .82rem; }
+  .meter { flex-direction: column; gap: 3px; }
+  .ring { width: 59px; height: 59px; }
+  .ring span { width: 49px; height: 49px; font-size: .94rem; }
+  .meter-label { font-size: .7rem; }
+  .record { grid-template-columns: minmax(135px, 1fr) minmax(115px, 1fr); margin: 12px 0; padding: 12px; gap: 9px; }
+  .field.notes { grid-column: 1 / -1; }
+  .history { margin-bottom: 12px; }
+  .history > summary, .history-panel { padding-left: 12px; padding-right: 12px; }
+  .history-entry { grid-template-columns: 1fr auto; }
+  .history-entry .history-operator { grid-column: 1; grid-row: 2; }
+  .history-entry .history-operator:empty { display: none; }
+  .workspace { grid-template-columns: 1fr; gap: 9px; }
+  .periods { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 5px; gap: 2px; }
+  .period { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 5px 2px; font-size: .8rem; }
+  .board { padding: 13px 13px 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .period, .button { transition: background-color 140ms, border-color 140ms; }
+}
+@media print {
+  :root { font-size: 12px; }
+  body { background: white; }
+  .shell { width: 100%; }
+  .topbar, .record, .history, .workspace, .hero-note, .meter, .status { display: none; }
+  .hero { min-height: 0; padding: 0 0 10px; color: black; background: none; }
+  .machine { color: black; }
+  .print-record { display: block; }
+  .print-record h2 { margin: 8px 0 1px; }
+  .print-record ul { margin: 3px 0 5px; padding-left: 16px; list-style: none; }
+  .print-record .signoff { margin-bottom: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .footer { padding-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <a class="brand" href="index.html#dry" style="color:inherit;text-decoration:none"><span class="brand-mark" aria-hidden="true">‹</span>返回设备保养</a>
+  <div class="actions">
+    <span id="status" class="status" role="status"></span>
+    <button id="export" type="button" class="button">导出记录</button>
+    <button id="print" type="button" class="button">打印</button>
+  </div>
+</header>
+<section class="hero" aria-labelledby="title">
+  <div>
+    <p class="machine">多溶剂干洗机</p>
+    <h1 id="title">维护保养记录</h1>
+    <p class="hero-note">按日期记录维护项目、维护人和备注。</p>
+  </div>
+  <div class="meter">
+    <div id="ring" class="ring" aria-hidden="true"><span id="fraction">0/7</span></div>
+    <span id="meter-label" class="meter-label">当日 · 每天</span>
+  </div>
+</section>
+<section class="record" aria-label="记录信息">
+  <label class="field">记录日期<input id="record-date" type="date" required></label>
+  <label class="field">维护人<input id="operator" type="text" maxlength="80" placeholder="填写姓名"></label>
+  <label class="field notes">备注<textarea id="notes" maxlength="1000" placeholder="设备编号、异常或后续处理"></textarea></label>
+</section>
+<details id="history" class="history">
+  <summary>历史记录<span id="history-count" class="history-count"></span></summary>
+  <div class="history-panel">
+    <label id="history-filter" class="history-filter" hidden>月份<select id="history-month"></select></label>
+    <ul id="history-list" class="history-list" aria-label="历史记录日期"></ul>
+    <p id="history-empty" class="history-empty">暂无历史记录。填写一条保养记录后，日期会出现在这里。</p>
+  </div>
+</details>
+<main class="workspace">
+  <nav id="periods" class="periods" aria-label="维护周期"></nav>
+  <section class="board" aria-labelledby="period-title">
+    <div class="board-heading"><h2 id="period-title">每天</h2><p id="complete-count" aria-live="polite"></p></div>
+    <ul id="tasks" class="tasks"></ul>
+  </section>
+</main>
+<section id="print-record" class="print-record" aria-label="打印记录"></section>
+<footer class="footer">
+  <p>来源《多溶剂干洗机维护保养记录表》</p>
+  <p>参数为原表记录，使用时请核对本机说明书。</p>
+  <p>记录保存在当前浏览器，可导出 CSV。</p>
+</footer>
+</div>
+<noscript>请启用 JavaScript 以填写维护记录。</noscript>
+<script>
+const groups = [
+  { name: "每天", title: "每天", tasks: [
+    ["tank-volume", "检查 1、2 号溶剂箱容量", "原表标注 140–160 升。"],
+    ["button-trap", "清理纽扣捕集器"],
+    ["lint-screen", "清理绒毛过滤网和布罩"],
+    ["still-volume", "确认蒸馏箱内溶剂量", "原表标注不超过 10 升。"],
+    ["vacuum", "观察真空泵启动时蒸馏箱的负压", "原表标注“0.9 以下”，未注明单位。"],
+    ["separator-level", "观察油水分离器水位（排水）"],
+    ["pressures", "检查水、蒸汽、压缩空气和氮气瓶压力", "原表标注：水 1.5 kg、蒸汽 3.8–4 kg、压缩空气 5 kg、氮气瓶 4 kg。原表单位照录。"]
+  ]},
+  { name: "每周", title: "每周", tasks: [
+    ["steam-trap", "检查设备疏水阀是否正常"],
+    ["still-residue", "清理蒸馏箱底部残渣"],
+    ["lint-sponge", "更换、清洗脏绒毛过滤器海绵"],
+    ["disk-clean", "运行圆盘过滤器清理程序", "原表条件：蒸馏箱无液，1、2 号溶剂箱溶剂容量 100 升。原表将操作写为“开启制动清理圆盘过滤器程序”。"],
+    ["exterior", "擦拭整机外部灰尘"]
+  ]},
+  { name: "每季度", title: "每季度", tasks: [
+    ["soap-pump", "检查校对自动皂液泵抽吸量"],
+    ["separator-clean", "检查清理油水分离器"]
+  ]},
+  { name: "每半年", title: "每半年", tasks: [
+    ["water-screen", "清理进水过滤网"],
+    ["oil-tank", "清理储油箱污垢"],
+    ["electrical", "检查电控部件"],
+    ["pneumatic", "检查气动元件"],
+    ["motor-fan", "清理电机扇叶"]
+  ]},
+  { name: "每年", title: "每年", tasks: [
+    ["heat-exchanger", "清理制冷机组热交换器（在技术人员指导下）"],
+    ["decolorizer", "更换脱色过滤芯"],
+    ["condenser-scale", "清理冷凝器水垢"],
+    ["condenser-dirt", "清理冷凝器内部污垢"],
+    ["refrigerant", "检查压缩机制冷液"],
+    ["disk-damage", "打开圆盘过滤器，检查过滤器片是否有损坏"]
+  ]}
+];
+
+const $ = id => document.getElementById(id);
+const dateInput = $("record-date");
+const operator = $("operator");
+const notes = $("notes");
+const historyPanel = $("history");
+const historyMonth = $("history-month");
+const storageKey = "dry-cleaning-maintenance.records.v1";
+const blank = () => ({ operator: "", notes: "", checked: {} });
+let records = {};
+let active = 0;
+let storageAvailable = true;
+
+function reportStorage(message, error = false) {
+  $("status").textContent = message;
+  $("status").dataset.error = error;
+}
+
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
+  if (stored && typeof stored === "object" && !Array.isArray(stored)) records = stored;
+  reportStorage("本机记录");
+} catch {
+  storageAvailable = false;
+  reportStorage("无法读取本机记录，可导出备份", true);
+}
+
+function today() {
+  const date = new Date();
+  const pad = number => String(number).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+dateInput.value = today();
+let recordDate = dateInput.value;
+const current = () => records[recordDate] || blank();
+
+function save(next) {
+  records[recordDate] = next;
+  renderHistory();
+  if (!storageAvailable) return;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(records));
+    reportStorage("已保存至本机");
+  } catch {
+    storageAvailable = false;
+    reportStorage("浏览器无法保存，请导出备份", true);
+  }
+}
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+const periodButtons = groups.map((group, index) => {
+  const button = element("button", group.name, "period");
+  button.type = "button";
+  button.setAttribute("aria-controls", "tasks");
+  button.append(element("span"));
+  button.addEventListener("click", () => {
+    active = index;
+    renderTasks();
+    updateProgress();
+  });
+  $("periods").append(button);
+  return button;
+});
+
+function checkedCount(group, record) {
+  return group.tasks.filter(([id]) => record.checked[id]).length;
+}
+
+function renderHistory() {
+  const entries = Object.entries(records).map(([date, record]) => {
+    const count = groups.reduce((total, group) => total + checkedCount(group, record), 0);
+    return { date, count, operator: record.operator.trim(), hasNotes: Boolean(record.notes.trim()) };
+  }).filter(entry => entry.count || entry.operator || entry.hasNotes);
+  entries.sort((first, second) => second.date.localeCompare(first.date));
+  $("history-count").textContent = `${entries.length} 天`;
+  if (!historyPanel.open) return;
+
+  const selectedMonth = historyMonth.value;
+  const months = [...new Set(entries.map(entry => entry.date.slice(0, 7)))];
+  historyMonth.replaceChildren(new Option("全部月份", ""), ...months.map(month => new Option(month, month)));
+  historyMonth.value = months.includes(selectedMonth) ? selectedMonth : "";
+  $("history-filter").hidden = !entries.length;
+  $("history-empty").hidden = Boolean(entries.length);
+
+  const list = $("history-list");
+  list.replaceChildren();
+  for (const { date, count, operator: name } of entries) {
+    if (historyMonth.value && !date.startsWith(historyMonth.value + "-")) continue;
+    const item = element("li");
+    const button = element("button", undefined, "history-entry");
+    button.type = "button";
+    if (date === recordDate) button.setAttribute("aria-current", "date");
+    const time = element("time", date);
+    time.dateTime = date;
+    button.append(time, element("span", name, "history-operator"), element("span", `已勾选 ${count} 项`));
+    button.addEventListener("click", () => {
+      historyPanel.open = false;
+      selectDate(date);
+      dateInput.focus();
+    });
+    item.append(button);
+    list.append(item);
+  }
+}
+
+function updateProgress() {
+  const record = current();
+  groups.forEach((group, index) => {
+    const count = checkedCount(group, record);
+    const button = periodButtons[index];
+    button.lastElementChild.textContent = `${count}/${group.tasks.length}`;
+    button.setAttribute("aria-pressed", String(index === active));
+  });
+  const group = groups[active];
+  const count = checkedCount(group, record);
+  const total = group.tasks.length;
+  $("fraction").textContent = `${count}/${total}`;
+  $("meter-label").textContent = `当日 · ${group.name}`;
+  $("ring").style.setProperty("--progress", `${100 * count / total}%`);
+  $("complete-count").textContent = `已完成 ${count} / ${total} 项`;
+}
+
+function renderTasks() {
+  const group = groups[active];
+  $("period-title").textContent = group.title;
+  const list = $("tasks");
+  list.replaceChildren();
+  for (const [id, title, detail] of group.tasks) {
+    const item = element("li", undefined, "task");
+    const label = element("label", undefined, "task-main");
+    const check = element("input");
+    check.type = "checkbox";
+    check.checked = Boolean(current().checked[id]);
+    check.addEventListener("change", () => {
+      const record = current();
+      save({ ...record, checked: { ...record.checked, [id]: check.checked } });
+      updateProgress();
+    });
+    label.append(check, element("span", title));
+    item.append(label);
+    if (detail) {
+      const info = element("details");
+      info.append(element("summary", "查看原表说明"), element("p", detail));
+      item.append(info);
+    }
+    list.append(item);
+  }
+}
+
+function loadDate() {
+  const record = current();
+  operator.value = record.operator;
+  notes.value = record.notes;
+  renderTasks();
+  updateProgress();
+  renderHistory();
+}
+
+function selectDate(date) {
+  recordDate = date || recordDate;
+  dateInput.value = recordDate;
+  loadDate();
+}
+
+dateInput.addEventListener("change", () => selectDate(dateInput.value));
+historyPanel.addEventListener("toggle", renderHistory);
+historyMonth.addEventListener("change", renderHistory);
+operator.addEventListener("input", () => save({ ...current(), operator: operator.value }));
+notes.addEventListener("input", () => save({ ...current(), notes: notes.value }));
+
+function preparePrint() {
+  const record = current();
+  const target = $("print-record");
+  target.replaceChildren(element("p", `日期 ${recordDate}　维护人 ${record.operator || "____________"}`, "signoff"));
+  for (const group of groups) {
+    const list = element("ul");
+    for (const [id, title] of group.tasks) {
+      list.append(element("li", `${record.checked[id] ? "☑" : "□"} ${title}`));
+    }
+    target.append(element("h2", group.name), list);
+  }
+  target.append(element("p", `备注 ${record.notes || "____________"}`, "signoff"));
+}
+
+window.addEventListener("beforeprint", preparePrint);
+$("print").addEventListener("click", () => {
+  preparePrint();
+  window.print();
+});
+
+function csvField(value) {
+  const text = String(value);
+  const safe = /^[\s]*[=+@-]|^[\t\r\n]/.test(text) ? "'" + text : text;
+  return '"' + safe.replaceAll('"', '""') + '"';
+}
+
+$("export").addEventListener("click", () => {
+  const dates = Object.keys(records).sort();
+  const rows = [["日期", "维护周期", "维护项目", "状态", "维护人", "备注"]];
+  for (const date of dates.length ? dates : [recordDate]) {
+    const record = records[date] || blank();
+    for (const group of groups) {
+      for (const [id, title] of group.tasks) {
+        rows.push([date, group.name, title, record.checked[id] ? "已完成" : "未勾选", record.operator, record.notes]);
+      }
+    }
+  }
+  const csv = "\ufeff" + rows.map(row => row.map(csvField).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = element("a");
+  link.href = url;
+  link.download = "多溶剂干洗机维护记录.csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+loadDate();
+document.body.classList.add("ready");
+</script>
+</body>
+</html>

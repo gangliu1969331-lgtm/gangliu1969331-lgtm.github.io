@@ -6,9 +6,9 @@
   <title>刘钢 | 洗涤设备顾问、工厂规划与技术培训</title>
   <meta name="description" content="刘钢，1998 年入行，曾为上百家洗衣加盟店提供规划与培训。了解商用洗涤设备选型、洗衣工厂规划、门店技术培训及联系方式。">
   <link rel="icon" href="home-lg.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261217">
   <script defer src="home.js"></script>
-  <script defer src="visitor.js"></script>
+  <script defer src="visitor.js?v=20261217"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -132,7 +132,7 @@
         <h2>培训课堂<span>Training</span></h2>
         <p class="story">新员工第一天上岗，怎么接收一件衣服？遇到不熟悉的面料怎么办？这九节课从门店里常碰到的问题讲起。</p>
         <button class="text-link" data-open="public-training"><strong>查看九节课表</strong><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        <a class="manual-link" href="#manual">打开图文手册 · 27 张图解</a>
+        <a class="manual-link" href="#manual">培训与门店实务 · 54 张图解可下载</a>
       </div>
       <div class="lessons">
         <details open><summary>01 – 03　衣物识别与洗护基础</summary><p>看懂洗护标签，辨别纤维和污垢，判断干洗、水洗和熨烫方式。</p><button data-open="stain">查看去渍图解</button></details>
@@ -157,6 +157,12 @@
           </div>
           <div class="tool-content">
             <section id="opening" aria-labelledby="opening-heading">
+              <div class="guide-set">
+                <h3>门店自检</h3>
+                <p>展开清单，点击图片查看高清原图或下载保存。</p>
+                <details id="daily" class="guide"><summary>门店日常自检与检测清单</summary></details>
+                <details id="roles" class="guide"><summary>洗衣店各岗位自检表</summary></details>
+              </div>
               <div class="tool-heading"><h3 id="opening-heading">开店前，逐项核对</h3><output id="ready-count"></output></div>
               <progress id="ready-progress" aria-label="开店筹备进度" value="0" max="8"></progress>
               <div class="checklist">
@@ -171,8 +177,19 @@
               </div>
             </section>
             <section id="manual" hidden aria-labelledby="manual-heading">
+              <div class="guide-set">
+                <h3>门店实用资料</h3>
+                <div class="guide-links">
+                  <a href="#daily">门店日常自检</a>
+                  <a href="#roles">各岗位自检表</a>
+                  <a href="#dry">干洗机维护</a>
+                  <a href="#washer">水洗机维护</a>
+                  <a href="training-guide.html">九节课讲义</a>
+                  <a href="dry-cleaning-maintenance.html">干洗机保养记录</a>
+                </div>
+              </div>
               <h3 id="manual-heading">九节门店实训课</h3>
-              <p>展开每节课，点击图片放大查看。练习结束后，请学员说说自己的判断依据。</p>
+              <p>展开每节课，点击图片可放大查看或下载保存。</p>
               <details open><summary>01　衣物与纤维识别</summary><p>挑三件不同面料的衣服，分别记录纤维成分、洗护标识和易损部位。哪些信息还需要向顾客确认？</p></details>
               <details><summary>02　熨烫与成品质检</summary><p>用同一件衬衫练习交付前的检查。对照领口、袖口、门襟和肩线，记录褶皱、亮光或压痕的位置。</p></details>
               <details><summary>03　水洗与干洗判断</summary><p>比较两件外观相似的衣物，结合洗护标识、里料与装饰件说明如何分类。标识不清的衣物单独记录并请师傅复核。</p></details>
@@ -184,6 +201,17 @@
               <details><summary>09　设备异常复盘</summary><p>根据一次模拟报修，记录机型、发生时间、运行阶段、报警信息与跟进结果，检查是否足够让售后人员判断下一步。</p></details>
             </section>
             <section id="upkeep" hidden aria-labelledby="upkeep-heading">
+              <div class="guide-set">
+                <h3>设备维护图解</h3>
+                <p>点击图片可放大或下载。具体操作请以设备说明书为准。</p>
+                <details id="dry" class="guide"><summary>干洗机维护</summary>
+                  <a class="manual-link" href="dry-cleaning-maintenance.html">填写多溶剂干洗机保养记录 · 可打印、导出</a>
+                </details>
+                <details id="washer" class="guide">
+                  <summary>水洗机维护</summary>
+                  <a class="manual-link" href="guides-water-usage.docx" download="商用水洗机洗涤用水量说明.docx">下载商用水洗机洗涤用水量说明（Word）</a>
+                </details>
+              </div>
               <div class="tool-heading"><h3 id="upkeep-heading">设备保养记录</h3><button id="download-log" disabled>导出 CSV</button></div>
               <p>按设备说明书记录已完成的保养和需要跟进的问题。</p>
               <form id="maintenance">
@@ -283,6 +311,7 @@
     <div class="plate-controls">
       <button data-prev>上一张</button><output></output><button data-next>下一张</button>
       <button data-zoom aria-pressed="false">放大</button>
+      <a data-save download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载原图</a>
     </div>
   </dialog>
   <template id="public-brand">
